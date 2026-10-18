@@ -4,7 +4,279 @@
     <link>http://gmelchett.github.io</link>
     <description>Jonas&#39; Mumblings</description>
     <managingEditor> (Jonas&#39; Mumblings)</managingEditor>
-    <pubDate>Sat, 10 Oct 2026 14:22:24 +0200</pubDate>
+    <pubDate>Sun, 18 Oct 2026 12:31:27 +0200</pubDate>
+    <item>
+      <title>DDR4 2400 MT/s vs 2666 MT/s - any difference?</title>
+      <link>http://gmelchett.github.io/2026-10-18/memory.html</link>
+      <description>I recently bought a second hand Lenovo ThinkCentre M715q 2nd gen&#xA;for about 850 SEK ($85). It has an AMD Ryzen 3 PRO 2200GE CPU and&#xA;came with 8 GiB DDR4 SODIMM at 2666 MT/s. (Which sadly, costs like 75...</description>
+      <content:encoded><![CDATA[<p>I recently bought a second hand <a href="https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_M715_Tiny_2nd_Gen/ThinkCentre_M715_Tiny_2nd_Gen_Spec.pdf">Lenovo ThinkCentre M715q 2nd gen</a>
+for about 850 SEK ($85). It has an <a href="https://www.techpowerup.com/cpu-specs/ryzen-3-pro-2200ge.c2937">AMD Ryzen 3 PRO 2200GE</a> CPU and
+came with 8 GiB DDR4 SODIMM at 2666 MT/s. (Which sadly, costs like 750 SEK ($75) new nowadays.) The plan is to replace one of my aging
+Intel NUC as a server, and 8 GiB is a little low, so I did dig in my stash of various computer electronics to find
+another 8 GiB DDR4 SODIMM, since there are two memory slots in this little machine.</p>
+<p>A found more different kinds of memories that I recalled that I had, so I decided to do some benchmarking regarding one vs two
+channels and 2400 MT/s vs 2666 MT/s. Using two memories are like double the theoretical memory bandwidth, so that should be
+measureable, and going from 2400 MT/s to 2666 MT/s is only a ~11% increase in bandwidth, so might not be noticed.
+I&rsquo;m sure that there are plenty of benchmarks with the usual benchmark tools and games for this kind of questions out there,
+but I&rsquo;m more interesting in use cases like compiling and compression. Ok, I won&rsquo;t compile much stuff on this machine,
+but anyway that is a measure that I care about.</p>
+<p>So I went for <a href="https://gitlab.com/knurd42/kcbench">kcbench</a> which compiles Linux kernel as a benchmark and just measuring time of zstd compressing <a href="https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.2.11.tar.xz">linux-7.2.11</a> source code. (time on second round.)</p>
+<table>
+<thead>
+<tr>
+<th>Manufacturer</th>
+<th>Part Number</th>
+<th>Speed MT/s</th>
+<th>Size GB</th>
+<th>Manufacturer</th>
+<th>Part Number</th>
+<th>Speed MT/s</th>
+<th>Size GB</th>
+<th>kcbench result (-j 4) s</th>
+<th>zstd result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hynix</td>
+<td>HMA81GS6AFR8N-UH</td>
+<td>2400</td>
+<td>8</td>
+<td>Samsung</td>
+<td>M471A1K43CB1-CRC</td>
+<td>2400</td>
+<td>8</td>
+<td>489.51s</td>
+<td>5.364s</td>
+</tr>
+<tr>
+<td>Samsung</td>
+<td>M471A1K43CB1-CRC</td>
+<td>2400</td>
+<td>8</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>509.02s</td>
+<td>5.372s</td>
+</tr>
+<tr>
+<td>Micron</td>
+<td>MM4SO-04GDIM</td>
+<td>2666</td>
+<td>4</td>
+<td>Micron</td>
+<td>MM4SO-04GDIM</td>
+<td>2666</td>
+<td>4</td>
+<td>499.40s</td>
+<td>5.353s</td>
+</tr>
+<tr>
+<td>Hynix</td>
+<td>HMA81GS6CJR8N-VK</td>
+<td>2666</td>
+<td>8</td>
+<td>Micron</td>
+<td>8ATF1G64HZ-2G6E1</td>
+<td>2666</td>
+<td>8</td>
+<td>490.77</td>
+<td>5.308s</td>
+</tr>
+</tbody>
+</table>
+<p>When making the table, I realized that I forgot to run with only one 8 GiB 2666 MT/s memory. But I think we see a clear trend. <code>zstd</code> is clearly
+CPU bound. Speed nor number of channels matter. But kernel compilation there is a measureable difference between the best dual 2400 MT/s memories and
+single 2400 MT/S, 489.51s vs 509.02s, a decrease of close to 4%.</p>
+<p>And when compiling the kernel with only four parallel threads, 8 GiB RAM or 16 GiB RAM won&rsquo;t matter. The AMD Ryzen 3 PRO 2200GE has only
+four cores and four threads, therefore trying to do more than four compilations in parallel will just add context switches.</p>
+<p>While doing benchmarks on the newly bought ThinkCentre, I got inspired and did the same benchmarks on some of my other computers:</p>
+<table>
+<thead>
+<tr>
+<th>Form factor</th>
+<th>CPU</th>
+<th>Cores/Threads</th>
+<th>RAM GiB</th>
+<th>Channels</th>
+<th>Speed MT/s</th>
+<th>TDP w</th>
+<th>kcbench result s</th>
+<th>kcbench, normalized</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Desktop</td>
+<td>AMD Ryzen 5 3600</td>
+<td>6/12</td>
+<td>DDR4 32</td>
+<td>2</td>
+<td>2133</td>
+<td>65</td>
+<td>207.78 (-j 6)/164.26 (-j 12)</td>
+<td>164.26</td>
+</tr>
+<tr>
+<td>Lenovo ThinkCenter SFF</td>
+<td>AMD Ryzen 3 PRO 2200GE</td>
+<td>4/4</td>
+<td>DDR4 16</td>
+<td>2</td>
+<td>2400</td>
+<td>35</td>
+<td>489.51 (-j 4)/-</td>
+<td>263.58</td>
+</tr>
+<tr>
+<td>Lenovo ThinkCentre SFF</td>
+<td>Intel Core i5-7400T</td>
+<td>4/4</td>
+<td>DDR4 32</td>
+<td>2</td>
+<td>2400</td>
+<td>35</td>
+<td>492.45 (-j 4)/-</td>
+<td>265.16</td>
+</tr>
+<tr>
+<td>HP EliteDesk SFF</td>
+<td>Intel Core i5-8500T</td>
+<td>6/6</td>
+<td>DDR4 16</td>
+<td>2</td>
+<td>2667</td>
+<td>35</td>
+<td>337.92 (-j 6)/-</td>
+<td>181.95</td>
+</tr>
+<tr>
+<td>Dell XPS 15 (Laptop)</td>
+<td>Intel Core i7-6700HQ</td>
+<td>4/8</td>
+<td>DDR4 32</td>
+<td>2</td>
+<td>2133</td>
+<td>45?</td>
+<td>514.57 (-j 4)/424.98s (-j8)</td>
+<td>294.21</td>
+</tr>
+<tr>
+<td>Dell XPS 13 (Laptop)</td>
+<td>Intel Core i7-7500U</td>
+<td>4/4</td>
+<td>LPDDR3 8</td>
+<td>2</td>
+<td>1867</td>
+<td>15</td>
+<td>782.06 (-j 4)/-</td>
+<td>180.47</td>
+</tr>
+</tbody>
+</table>
+<p>On the laptops turbo is disabled, and both are running on AC power. The XPS 13 has clearly not got its cooling dimensioned for kernel builds, it got loud and pretty
+hot to hold, while the XPS 15 was doing way better. A few conclusions are:</p>
+<ul>
+<li>AMD Ryzen 5 3600 newer technology node is shown - And perhaps better cooling helps.</li>
+<li>Dell XPS 15 old i7-6700HQ technology node is clearly worst.  However might be cooling limited.</li>
+<li>Both Lenovo&rsquo;s ThinkCentre are very silent when building kernels, I suspect they are not close to their TDP limit. (Bios setting?)</li>
+<li>Dell XPS 13 does perform very well considering the low TDP.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Form factor</th>
+<th>CPU</th>
+<th>Cores/Threads</th>
+<th>RAM GiB</th>
+<th>Channels</th>
+<th>Speed MT/s</th>
+<th>TDP w</th>
+<th>zstd time</th>
+<th>zstd time, normalized</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Desktop</td>
+<td>AMD Ryzen 5 3600</td>
+<td>6/12</td>
+<td>DDR4 32</td>
+<td>2</td>
+<td>2133</td>
+<td>65</td>
+<td>1.56s</td>
+<td>1.56s</td>
+</tr>
+<tr>
+<td>Lenovo ThinkCenter SFF</td>
+<td>AMD Ryzen 3 PRO 2200GE</td>
+<td>4/4</td>
+<td>DDR4 16</td>
+<td>2</td>
+<td>2400</td>
+<td>35</td>
+<td>5.14s</td>
+<td>2.77s</td>
+</tr>
+<tr>
+<td>Lenovo ThinkCentre SFF</td>
+<td>Intel Core i5-7400T</td>
+<td>4/4</td>
+<td>DDR4 32</td>
+<td>2</td>
+<td>2400</td>
+<td>35</td>
+<td>7.03s</td>
+<td>3.78s</td>
+</tr>
+<tr>
+<td>HP EliteDesk SFF</td>
+<td>Intel Core i5-8500T</td>
+<td>6/6</td>
+<td>DDR4 16</td>
+<td>2</td>
+<td>2667</td>
+<td>35</td>
+<td>6.25s</td>
+<td>3.36s</td>
+</tr>
+<tr>
+<td>Dell XPS 15 (Laptop)</td>
+<td>Intel Core i7-6700HQ</td>
+<td>4/8</td>
+<td>DDR4 32</td>
+<td>2</td>
+<td>2133</td>
+<td>45?</td>
+<td>4.18s</td>
+<td>2.89s</td>
+</tr>
+<tr>
+<td>Dell XPS 13 (Laptop)</td>
+<td>Intel Core i7-7500U</td>
+<td>4/4</td>
+<td>LPDDR3 8</td>
+<td>2</td>
+<td>1867</td>
+<td>15</td>
+<td>5.92s</td>
+<td>1.37s</td>
+</tr>
+</tbody>
+</table>
+<p>Regarding zstd, the two laptops do quite well. Specially the XPS 13 with only 15W TPD headroom.</p>
+<p>I&rsquo;m considering updating my desktop to a Ryzen 5700X, but I&rsquo;ve not made up my mind. The laptops, despite being ten years old, are still working good, except
+battery life. And.. left ctrl button on the XPS 15. (I have a replacement keyboard, but since most laptops are built starting with the keyboard, I think
+more keys have to fail before I do a complete disassembly to replace they keyboard.)</p>
+<p>The XPS 13 consumes slightly more than 2W (says powertop) when at 50% brightness. Too bad battery
+dies when going beyond 80%. but still that is 1-2h.</p>
+]]></content:encoded>
+      <guid>http://gmelchett.github.io/2026-10-18/memory.html</guid>
+      <pubDate>Sun, 18 Oct 2026 00:00:00 +0000</pubDate>
+    </item>
     <item>
       <title>Mempair - Memory pair web game</title>
       <link>http://gmelchett.github.io/2026-10-10/mempair.html</link>
