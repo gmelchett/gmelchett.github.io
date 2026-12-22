@@ -4,7 +4,23 @@
     <link>http://gmelchett.github.io</link>
     <description>Jonas&#39; Mumblings</description>
     <managingEditor> (Jonas&#39; Mumblings)</managingEditor>
-    <pubDate>Sun, 18 Oct 2026 12:31:27 +0200</pubDate>
+    <pubDate>Tue, 22 Dec 2026 11:41:04 +0100</pubDate>
+    <item>
+      <title></title>
+      <link>http://gmelchett.github.io/2026-12-22/sudoku.html</link>
+      <description>I&amp;rsquo;ve recently started to play Sudoku to unwind during evenings. Quite early on I started to think of what I would&#xA;like to change in the existing ones. And with help LLMs, it is no big deal to ma...</description>
+      <content:encoded><![CDATA[<p>I&rsquo;ve recently started to play Sudoku to unwind during evenings. Quite early on I started to think of what I would
+like to change in the existing ones. And with help LLMs, it is no big deal to make your own version.
+This version creates one and only one per day, and it lasts until midnight. The Sudokus are  always logically solvable
+and there are only one solution. That claims the LLM after testing the daily ones for 1000 days.
+I guess the Sudokus are a complex medium level. So for me, it is currently gives me a nice 50% failure rate. Always
+loosing, and it is too hard, always solving too easy.</p>
+<p>And yes, the Sudoku is a PWA, so can be installed and mostly behave as a normal app on Android (at least)</p>
+<p>Link: <a href="https://gmelchett.github.io/2026-12-22/sudoku/sudoku.html">Daily Sudoku</a></p>
+]]></content:encoded>
+      <guid>http://gmelchett.github.io/2026-12-22/sudoku.html</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
     <item>
       <title>DDR4 2400 MT/s vs 2666 MT/s - any difference?</title>
       <link>http://gmelchett.github.io/2026-10-18/memory.html</link>

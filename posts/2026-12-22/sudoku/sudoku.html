@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#101418">
+<meta name="description" content="A fresh Sudoku puzzle every day, with notes, undo, and offline play.">
+<meta name="application-name" content="Daily Sudoku">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sudoku">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Daily Sudoku</title>
+<style>
+  :root {
+    --bg: #101418;
+    --panel: #1a2027;
+    --cell: #212932;
+    --cell-alt: #1d242c;
+    --line: #2e3945;
+    --line-strong: #4a5a6d;
+    --text: #e8edf2;
+    --muted: #8a99a8;
+    --accent: #4da3ff;
+    --given: #f2f5f8;
+    --user: #4da3ff;
+    --same: #2a4a6e;
+    --sel: #28547b;
+    --error: #ff5d5d;
+    --ok: #4cd787;
+    --peer: #26303b;
+    --peer-alt: #232d37;
+    --peerline: #314254;
+    --peerline-alt: #2e3f50;
+    --same-peer: #2a4d71;
+    --same-peerline: #2d527a;
+    --sel-ring: #7db4e8;
+    --banner-bg: #12331f;
+    --on-text: #0b1015;
+  }
+  [data-theme="forest"] {
+    --bg: #0e1613;
+    --panel: #17251f;
+    --cell: #1d3029;
+    --cell-alt: #1a2b25;
+    --line: #2a4239;
+    --line-strong: #426657;
+    --text: #e3f0e8;
+    --muted: #8fae9e;
+    --accent: #5fd39b;
+    --given: #eaf7ef;
+    --user: #5fd39b;
+    --same: #235744;
+    --sel: #2f6b52;
+    --error: #ff7676;
+    --ok: #5fd39b;
+    --peer: #244036;
+    --peer-alt: #213b32;
+    --peerline: #2d5646;
+    --peerline-alt: #2a5041;
+    --same-peer: #2a6049;
+    --same-peerline: #2d654c;
+    --sel-ring: #8ee8bd;
+    --banner-bg: #123b2b;
+    --on-text: #08150f;
+  }
+  [data-theme="ember"] {
+    --bg: #161210;
+    --panel: #221a16;
+    --cell: #2b211b;
+    --cell-alt: #261e19;
+    --line: #3e2f27;
+    --line-strong: #6b4c39;
+    --text: #f4ece5;
+    --muted: #b39e8d;
+    --accent: #ffb35c;
+    --given: #fff4e6;
+    --user: #ffb35c;
+    --same: #6b4324;
+    --sel: #8a5526;
+    --error: #ff6b5e;
+    --ok: #8bd98b;
+    --peer: #382a22;
+    --peer-alt: #34261f;
+    --peerline: #4b3527;
+    --peerline-alt: #463124;
+    --same-peer: #764a27;
+    --same-peerline: #905c30;
+    --sel-ring: #ffd39a;
+    --banner-bg: #2f3b1b;
+    --on-text: #1a1008;
+  }
+  [data-theme="plum"] {
+    --bg: #130f1a;
+    --panel: #1e1729;
+    --cell: #261d35;
+    --cell-alt: #221a30;
+    --line: #372951;
+    --line-strong: #5a4480;
+    --text: #eee7f7;
+    --muted: #a99cc0;
+    --accent: #b79cff;
+    --given: #f7f1ff;
+    --user: #b79cff;
+    --same: #4a3670;
+    --sel: #63468f;
+    --error: #ff7b96;
+    --ok: #7fd7a6;
+    --peer: #31254a;
+    --peer-alt: #2d2244;
+    --peerline: #40305f;
+    --peerline-alt: #3b2c58;
+    --same-peer: #533c7d;
+    --same-peerline: #674a94;
+    --sel-ring: #d3c0ff;
+    --banner-bg: #1c3b2c;
+    --on-text: #120a1e;
+  }
+  [data-theme="contrast-dark"] {
+    --bg: #000000;
+    --panel: #000000;
+    --cell: #000000;
+    --cell-alt: #0a0a0a;
+    --line: #666666;
+    --line-strong: #ffffff;
+    --text: #ffffff;
+    --muted: #e6e6e6;
+    --accent: #ffe600;
+    --given: #ffffff;
+    --user: #ffe600;
+    --same: #333333;
+    --sel: #005ce6;
+    --error: #ff4d4d;
+    --ok: #00e676;
+    --peer: #141414;
+    --peer-alt: #1a1a1a;
+    --peerline: #242424;
+    --peerline-alt: #2a2a2a;
+    --same-peer: #3a3a3a;
+    --same-peerline: #474747;
+    --sel-ring: #ffe600;
+    --banner-bg: #002b14;
+    --on-text: #000000;
+  }
+  [data-theme="paper"] {
+    --bg: #f5f2ec;
+    --panel: #ffffff;
+    --cell: #fffdf8;
+    --cell-alt: #f7f3ea;
+    --line: #d9d2c4;
+    --line-strong: #a89c88;
+    --text: #25211b;
+    --muted: #5d564b;
+    --accent: #2f6fb0;
+    --given: #1c1915;
+    --user: #1f5f9e;
+    --same: #d7e5f2;
+    --sel: #a9c9e6;
+    --error: #c62828;
+    --ok: #1b7a43;
+    --peer: #eaf1f8;
+    --peer-alt: #e6edf5;
+    --peerline: #d6e5f4;
+    --peerline-alt: #d1e1f2;
+    --same-peer: #c9ddef;
+    --same-peerline: #b6d2eb;
+    --sel-ring: #2f6fb0;
+    --banner-bg: #e2f4e8;
+    --on-text: #ffffff;
+  }
+  [data-theme="sky"] {
+    --bg: #eef4f9;
+    --panel: #ffffff;
+    --cell: #f8fbff;
+    --cell-alt: #eef5fb;
+    --line: #cddcea;
+    --line-strong: #8fb0cc;
+    --text: #16293b;
+    --muted: #526b7d;
+    --accent: #0b6fa4;
+    --given: #102a43;
+    --user: #075f96;
+    --same: #d2e8f7;
+    --sel: #a6d2ec;
+    --error: #c4262e;
+    --ok: #0e7a54;
+    --peer: #e2f0fa;
+    --peer-alt: #dceaf6;
+    --peerline: #cfe6f7;
+    --peerline-alt: #c9e1f4;
+    --same-peer: #bcdcf2;
+    --same-peerline: #a6cfea;
+    --sel-ring: #0b6fa4;
+    --banner-bg: #ddf5ec;
+    --on-text: #ffffff;
+  }
+  [data-theme="sage"] {
+    --bg: #f1f5ef;
+    --panel: #ffffff;
+    --cell: #f9fbf7;
+    --cell-alt: #eff4eb;
+    --line: #d3dfcd;
+    --line-strong: #95ae8c;
+    --text: #1e2b1c;
+    --muted: #4f6049;
+    --accent: #2c7a4b;
+    --given: #172717;
+    --user: #226a3f;
+    --same: #d6ead9;
+    --sel: #b6dcbe;
+    --error: #b3261e;
+    --ok: #1b6b3a;
+    --peer: #e6f2e7;
+    --peer-alt: #e1efe3;
+    --peerline: #d6ebd9;
+    --peerline-alt: #d0e7d3;
+    --same-peer: #c3e0c8;
+    --same-peerline: #aed3b5;
+    --sel-ring: #2c7a4b;
+    --banner-bg: #e3f3e7;
+    --on-text: #ffffff;
+  }
+  [data-theme="rose"] {
+    --bg: #faf3f2;
+    --panel: #ffffff;
+    --cell: #fffafa;
+    --cell-alt: #f8eeed;
+    --line: #e5d3d1;
+    --line-strong: #c29b98;
+    --text: #33201f;
+    --muted: #6b514e;
+    --accent: #a83250;
+    --given: #2b1716;
+    --user: #9c2a48;
+    --same: #f4dbe2;
+    --sel: #ecc4d0;
+    --error: #b3261e;
+    --ok: #146c43;
+    --peer: #f8e9ed;
+    --peer-alt: #f5e4e9;
+    --peerline: #f2d9e0;
+    --peerline-alt: #efd3dc;
+    --same-peer: #e9c6d2;
+    --same-peerline: #e0b2c2;
+    --sel-ring: #a83250;
+    --banner-bg: #e6f5ec;
+    --on-text: #ffffff;
+  }
+  [data-theme="contrast-light"] {
+    --bg: #ffffff;
+    --panel: #ffffff;
+    --cell: #ffffff;
+    --cell-alt: #f2f2f2;
+    --line: #767676;
+    --line-strong: #000000;
+    --text: #000000;
+    --muted: #1a1a1a;
+    --accent: #0033cc;
+    --given: #000000;
+    --user: #0033cc;
+    --same: #e6e6e6;
+    --sel: #b9d4ff;
+    --error: #b00020;
+    --ok: #006b32;
+    --peer: #e8eef7;
+    --peer-alt: #e2e9f3;
+    --peerline: #d5e2f5;
+    --peerline-alt: #cfdcf0;
+    --same-peer: #d9d9d9;
+    --same-peerline: #cccccc;
+    --sel-ring: #0033cc;
+    --banner-bg: #e6f4ea;
+    --on-text: #ffffff;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100dvh;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    user-select: none;
+  }
+  header {
+    width: min(94vw, 760px);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin: 10px 0 6px;
+  }
+  h1 { font-size: 1.25rem; margin: 0; font-weight: 700; letter-spacing: .02em; }
+  .date { color: var(--muted); font-size: .9rem; }
+  .stats { color: var(--muted); font-size: .85rem; }
+  .stats b { color: var(--text); font-weight: 600; }
+  .header-right { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 16px; }
+  .theme-label { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: .85rem; }
+  .theme-label select {
+    font: inherit;
+    color: var(--text);
+    background: var(--cell);
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    padding: 3px 6px;
+    cursor: pointer;
+  }
+  main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    justify-content: center;
+    width: min(94vw, 760px);
+  }
+  .board {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    grid-template-rows: repeat(9, 1fr);
+    width: min(94vw, 62dvh, 520px);
+    aspect-ratio: 1 / 1;
+    background: var(--panel);
+    border: 2px solid var(--line-strong);
+    border-radius: 6px;
+    overflow: hidden;
+    touch-action: manipulation;
+  }
+  .cell {
+    position: relative;
+    background: var(--cell);
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .cell:nth-child(9n) { border-right: none; }
+  .cell:nth-child(n+73) { border-bottom: none; }
+  .cell.br { border-right: 2px solid var(--line-strong); }
+  .cell.bb { border-bottom: 2px solid var(--line-strong); }
+  .cell:nth-child(odd) { background: var(--cell-alt); }
+  .cell.peer { background: var(--peer); }
+  .cell:nth-child(odd).peer { background: var(--peer-alt); }
+  .cell.peerline { background: var(--peerline); }
+  .cell:nth-child(odd).peerline { background: var(--peerline-alt); }
+  .cell.same { background: var(--same); }
+  .cell.same.peer { background: var(--same-peer); }
+  .cell.same.peerline { background: var(--same-peerline); }
+  .cell.sel { background: var(--sel) !important; box-shadow: inset 0 0 0 2px var(--sel-ring); }
+  .cell:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .cell.conflict { color: var(--error) !important; }
+  .cell.wrong { color: var(--error) !important; }
+  .cell.given { color: var(--given); font-weight: 700; }
+  .cell.entry { color: var(--user); }
+  .cell .val { font-size: clamp(15px, 4.6vmin, 34px); line-height: 1; }
+  .cell .notes {
+    position: absolute;
+    inset: 4%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+  }
+  .cell .notes span {
+    font-size: clamp(7px, 2vmin, 14px);
+    font-weight: 500;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+  .cell .notes span.conflict { color: var(--error); font-weight: 700; }
+  .board-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .banner {
+    width: min(94vw, 62dvh, 520px);
+    background: var(--banner-bg);
+    border: 1px solid var(--ok);
+    color: var(--ok);
+    border-radius: 6px;
+    padding: 10px 14px;
+    text-align: center;
+    font-weight: 600;
+    display: none;
+  }
+  .banner.show { display: block; }
+  .pad {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: min(94vw, 520px);
+  }
+  .digits {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 5px;
+  }
+  .digits button {
+    aspect-ratio: 1 / 1;
+    max-height: 64px;
+    font-size: clamp(15px, 3.6vmin, 26px);
+    font-weight: 700;
+    color: var(--text);
+    background: var(--cell);
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .digits button:active { background: var(--sel); }
+  .digits button.exhausted { color: var(--muted); opacity: .45; }
+  .digits.notes-pad button {
+    color: var(--muted);
+    font-size: clamp(12px, 3vmin, 20px);
+    font-weight: 500;
+  }
+  .digits.notes-pad button:active { background: var(--sel); }
+  .pad-label {
+    color: var(--muted);
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .controls {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+  }
+  .controls button {
+    padding: 10px 4px;
+    min-height: 44px;
+    font-size: .92rem;
+    font-weight: 600;
+    color: var(--text);
+    background: var(--cell);
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .controls button:active { background: var(--sel); }
+  .controls button.on {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-text);
+  }
+  footer { color: var(--muted); font-size: .75rem; margin: 6px 0 12px; text-align: center; }
+  .storage-warning { color: var(--error); font-size: .8rem; margin: 0 0 12px; text-align: center; }
+  @media (min-width: 700px) and (min-height: 620px) {
+    main { flex-direction: row; gap: 24px; justify-content: center; }
+    .board { width: min(58dvh, 480px); }
+    .banner { width: min(58dvh, 480px); }
+    .pad { width: 260px; }
+    .digits { grid-template-columns: repeat(3, 1fr); }
+    .digits button { aspect-ratio: auto; max-height: none; height: 52px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Daily Sudoku</h1>
+    <div class="date" id="date"></div>
+  </div>
+  <div class="header-right">
+    <div class="stats">Started: <b id="started">0</b> &middot; Completed: <b id="completed">0</b></div>
+    <label class="theme-label" for="theme-select">
+      Theme <select id="theme-select" aria-label="Theme"></select>
+    </label>
+  </div>
+</header>
+<main>
+  <div class="board-col">
+    <div class="board" id="board" role="grid" aria-label="Sudoku board"></div>
+    <div class="banner" id="banner">Solved! Come back tomorrow for a new puzzle.</div>
+  </div>
+  <div class="pad">
+    <div class="pad-label">Enter</div>
+    <div class="digits" id="digits"></div>
+    <div class="pad-label">Notes</div>
+    <div class="digits notes-pad" id="notes-digits"></div>
+    <div class="controls">
+      <button id="btn-undo">Undo</button>
+      <button id="btn-erase">Erase</button>
+      <button id="btn-check">Check</button>
+    </div>
+  </div>
+</main>
+<footer>Tap a cell, then use the Enter pad for a number or the Notes pad for pencil marks. Keys: 1-9 enter, Shift+1-9 notes, arrows, Backspace, U.</footer>
+<div class="storage-warning" id="storage-warning" role="status" hidden>Progress could not be saved in this browser. Check your browser's storage settings.</div>
+
+<script>
+"use strict";
+
+const BOX = [0,0,0,1,1,1,2,2,2];
+const PEERS = (() => {
+  const p = [];
+  for (let i = 0; i < 81; i++) {
+    const set = new Set();
+    const r = (i / 9) | 0, c = i % 9;
+    for (let k = 0; k < 9; k++) {
+      set.add(r * 9 + k);
+      set.add(k * 9 + c);
+      set.add((r - r % 3 + ((k / 3) | 0)) * 9 + (c - c % 3 + k % 3));
+    }
+    set.delete(i);
+    p.push([...set]);
+  }
+  return p;
+})();
+
+function xmur3(str) {
+  let h = 1779033703 ^ str.length;
+  for (let i = 0; i < str.length; i++) {
+    h = Math.imul(h ^ str.charCodeAt(i), 3432918353);
+    h = (h << 13) | (h >>> 19);
+  }
+  return () => {
+    h = Math.imul(h ^ (h >>> 16), 2246822507);
+    h = Math.imul(h ^ (h >>> 13), 3266489909);
+    return (h ^= h >>> 16) >>> 0;
+  };
+}
+
+function mulberry32(a) {
+  return () => {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function shuffled(rng, n) {
+  const a = Array.from({ length: n }, (_, i) => i);
+  for (let i = n - 1; i > 0; i--) {
+    const j = (rng() * (i + 1)) | 0;
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function fillSolution(rng) {
+  const g = new Array(81).fill(0);
+  const rows = new Array(9).fill(0), cols = new Array(9).fill(0), boxes = new Array(9).fill(0);
+  function rec(i) {
+    if (i === 81) return true;
+    const r = (i / 9) | 0, c = i % 9, b = (r - r % 3) + BOX[c];
+    const digits = shuffled(rng, 9);
+    for (const d0 of digits) {
+      const bit = 1 << d0;
+      if ((rows[r] | cols[c] | boxes[b]) & bit) continue;
+      g[i] = d0 + 1;
+      rows[r] |= bit; cols[c] |= bit; boxes[b] |= bit;
+      if (rec(i + 1)) return true;
+      rows[r] ^= bit; cols[c] ^= bit; boxes[b] ^= bit;
+    }
+    g[i] = 0;
+    return false;
+  }
+  rec(0);
+  return g;
+}
+
+const UNITS = (() => {
+  const u = [];
+  for (let r = 0; r < 9; r++) u.push(Array.from({ length: 9 }, (_, c) => r * 9 + c));
+  for (let c = 0; c < 9; c++) u.push(Array.from({ length: 9 }, (_, r) => r * 9 + c));
+  for (let b = 0; b < 9; b++) {
+    const br = (b / 3 | 0) * 3, bc = (b % 3) * 3;
+    u.push(Array.from({ length: 9 }, (_, k) => (br + ((k / 3) | 0)) * 9 + bc + k % 3));
+  }
+  return u;
+})();
+
+function popcount(x) {
+  let n = 0;
+  while (x) { x &= x - 1; n++; }
+  return n;
+}
+
+function countSolutions(grid, limit) {
+  const rows = new Array(9).fill(0), cols = new Array(9).fill(0), boxes = new Array(9).fill(0);
+  for (let i = 0; i < 81; i++) {
+    const v = grid[i];
+    if (!v) continue;
+    const bit = 1 << (v - 1);
+    const r = (i / 9) | 0, c = i % 9, b = (r - r % 3) + BOX[c];
+    if ((rows[r] | cols[c] | boxes[b]) & bit) return 0;
+    rows[r] |= bit; cols[c] |= bit; boxes[b] |= bit;
+  }
+  let count = 0;
+  function rec() {
+    if (count >= limit) return;
+    let best = -1, bestMask = 0, bestN = 10;
+    for (let i = 0; i < 81; i++) {
+      if (grid[i]) continue;
+      const r = (i / 9) | 0, c = i % 9, b = (r - r % 3) + BOX[c];
+      const mask = ~(rows[r] | cols[c] | boxes[b]) & 0x1FF;
+      const n = popcount(mask);
+      if (n === 0) return;
+      if (n < bestN) { bestN = n; best = i; bestMask = mask; if (n === 1) break; }
+    }
+    if (best === -1) { count++; return; }
+    const r = (best / 9) | 0, c = best % 9, b = (r - r % 3) + BOX[c];
+    let m = bestMask;
+    while (m) {
+      const bit = m & -m;
+      m ^= bit;
+      grid[best] = popcount(bit - 1) + 1;
+      rows[r] |= bit; cols[c] |= bit; boxes[b] |= bit;
+      rec();
+      rows[r] ^= bit; cols[c] ^= bit; boxes[b] ^= bit;
+      grid[best] = 0;
+      if (count >= limit) return;
+    }
+  }
+  rec();
+  return count;
+}
+
+function logicSolve(grid) {
+  const g = grid.slice();
+  for (let changed = true; ;) {
+    changed = false;
+    for (let i = 0; i < 81; i++) {
+      if (g[i]) continue;
+      let mask = 0x1FF;
+      for (const p of PEERS[i]) if (g[p]) mask &= ~(1 << (g[p] - 1));
+      const n = popcount(mask);
+      if (n === 0) return false;
+      if (n === 1) { g[i] = 32 - Math.clz32(mask); changed = true; }
+    }
+    const units = UNITS;
+    for (const u of units) {
+      for (let d = 1; d <= 9; d++) {
+        const bit = 1 << (d - 1);
+        let spot = -1, count = 0;
+        for (const i of u) {
+          if (g[i] === d) { count = 2; break; }
+          if (g[i]) continue;
+          let fits = true;
+          for (const p of PEERS[i]) if (g[p] === d) { fits = false; break; }
+          if (fits) { spot = i; count++; if (count > 1) break; }
+        }
+        if (count === 0) return false;
+        if (count === 1 && !g[spot]) { g[spot] = d; changed = true; }
+      }
+    }
+    if (!changed) break;
+  }
+  for (let i = 0; i < 81; i++) if (!g[i]) return false;
+  return true;
+}
+
+function advancedSolve(grid) {
+  const g = grid.slice();
+  const masks = new Array(81).fill(0x1FF);
+  for (let i = 0; i < 81; i++) {
+    if (g[i]) continue;
+    let m = 0x1FF;
+    for (const p of PEERS[i]) if (g[p]) m &= ~(1 << (g[p] - 1));
+    masks[i] = m;
+  }
+  const bitOf = d => 1 << (d - 1);
+  let dead = false;
+  function eliminate(i, d) {
+    const bit = bitOf(d);
+    if (!(masks[i] & bit)) return false;
+    masks[i] &= ~bit;
+    if (masks[i] === 0) dead = true;
+    return true;
+  }
+  function assign(i, d) {
+    if (g[i] === d) return false;
+    if (g[i]) { dead = true; return false; }
+    g[i] = d;
+    masks[i] = 0;
+    for (const p of PEERS[i]) {
+      if (g[p] === d) { dead = true; return true; }
+      eliminate(p, d);
+    }
+    return true;
+  }
+  for (let iter = 0; iter < 200 && !dead; iter++) {
+    let changed = false;
+    for (let i = 0; i < 81; i++) {
+      if (!g[i] && popcount(masks[i]) === 1) {
+        assign(i, 32 - Math.clz32(masks[i]));
+        changed = true;
+      }
+    }
+    for (const u of UNITS) {
+      for (let d = 1; d <= 9; d++) {
+        let spot = -1, count = 0;
+        for (const i of u) {
+          if (g[i] === d) { count = 2; break; }
+          if (!g[i] && (masks[i] & bitOf(d))) { spot = i; count++; }
+        }
+        if (count === 0) dead = true;
+        else if (count === 1 && assign(spot, d)) changed = true;
+      }
+    }
+    if (dead) return false;
+    if (g.every(v => v)) return true;
+    if (changed) continue;
+    let elim = false;
+    for (const u of UNITS) {
+      for (let a = 0; a < 9; a++) {
+        const i = u[a];
+        if (g[i] || popcount(masks[i]) !== 2) continue;
+        for (let b = a + 1; b < 9; b++) {
+          const j = u[b];
+          if (g[j] || masks[j] !== masks[i]) continue;
+          for (const k of u) {
+            if (k === i || k === j || g[k]) continue;
+            for (let d = 1; d <= 9; d++) if ((masks[i] & bitOf(d)) && eliminate(k, d)) elim = true;
+          }
+        }
+      }
+    }
+    if (dead) return false;
+    if (elim) continue;
+    for (const u of UNITS) {
+      for (let d1 = 1; d1 <= 9; d1++) {
+        for (let d2 = d1 + 1; d2 <= 9; d2++) {
+          const c1 = u.filter(i => !g[i] && (masks[i] & bitOf(d1)));
+          const c2 = u.filter(i => !g[i] && (masks[i] & bitOf(d2)));
+          if (c1.length !== 2 || c2.length !== 2 || c1[0] !== c2[0] || c1[1] !== c2[1]) continue;
+          for (const i of c1) {
+            for (let d = 1; d <= 9; d++) {
+              if (d !== d1 && d !== d2 && eliminate(i, d)) elim = true;
+            }
+          }
+        }
+      }
+    }
+    if (dead) return false;
+    if (elim) continue;
+    for (let b = 0; b < 9; b++) {
+      const br = ((b / 3) | 0) * 3, bc = (b % 3) * 3;
+      const cells = [];
+      for (let dr = 0; dr < 3; dr++) for (let dc = 0; dc < 3; dc++) cells.push((br + dr) * 9 + bc + dc);
+      for (let d = 1; d <= 9; d++) {
+        const spots = cells.filter(i => !g[i] && (masks[i] & bitOf(d)));
+        if (!spots.length) continue;
+        const r0 = (spots[0] / 9) | 0, c0 = spots[0] % 9;
+        let sameRow = true, sameCol = true;
+        for (const i of spots) {
+          if (((i / 9) | 0) !== r0) sameRow = false;
+          if (i % 9 !== c0) sameCol = false;
+        }
+        if (sameRow) {
+          for (let c = 0; c < 9; c++) {
+            const i = r0 * 9 + c;
+            if (!cells.includes(i) && !g[i] && eliminate(i, d)) elim = true;
+          }
+        }
+        if (sameCol) {
+          for (let r = 0; r < 9; r++) {
+            const i = r * 9 + c0;
+            if (!cells.includes(i) && !g[i] && eliminate(i, d)) elim = true;
+          }
+        }
+      }
+    }
+    if (dead) return false;
+    if (elim) continue;
+    for (let ui = 0; ui < 18; ui++) {
+      const u = UNITS[ui];
+      for (let d = 1; d <= 9; d++) {
+        const spots = u.filter(i => !g[i] && (masks[i] & bitOf(d)));
+        if (!spots.length || spots.length > 3) continue;
+        const rFirst = (spots[0] / 9) | 0;
+        const b0 = (rFirst - rFirst % 3) + BOX[spots[0] % 9];
+        let sameBox = true;
+        for (const i of spots) {
+          const r = (i / 9) | 0;
+          if ((r - r % 3) + BOX[i % 9] !== b0) sameBox = false;
+        }
+        if (!sameBox) continue;
+        const br = ((b0 / 3) | 0) * 3, bc = (b0 % 3) * 3;
+        for (let dr = 0; dr < 3; dr++) {
+          for (let dc = 0; dc < 3; dc++) {
+            const i = (br + dr) * 9 + bc + dc;
+            if (!u.includes(i) && !g[i] && eliminate(i, d)) elim = true;
+          }
+        }
+      }
+    }
+    if (!elim || dead) return false;
+  }
+  return !dead && g.every(v => v);
+}
+
+function generateDaily(dateStr) {
+  const targetClues = 26;
+  const seed = xmur3("sudoku-daily:" + dateStr)();
+  for (let attempt = 0; attempt < 24; attempt++) {
+    const rng = mulberry32((seed + Math.imul(attempt + 1, 0x9E3779B9)) >>> 0);
+    const solution = fillSolution(rng);
+    const puzzle = solution.slice();
+    let clues = 81;
+    for (let pass = 0; pass < 3 && clues > targetClues; pass++) {
+      const order = shuffled(rng, 81);
+      for (const pos of order) {
+        if (clues <= targetClues) break;
+        if (!puzzle[pos]) continue;
+        const v = puzzle[pos];
+        puzzle[pos] = 0;
+        if (countSolutions(puzzle.slice(), 2) === 1 && advancedSolve(puzzle)) clues--;
+        else puzzle[pos] = v;
+      }
+    }
+    if (clues === targetClues && !logicSolve(puzzle)) return { solution, puzzle };
+    if (attempt === 23) return { solution, puzzle };
+  }
+}
+
+const LS_STATE = "sudokuDaily.v2." + dateStr();
+const LS_STATS = "sudokuDaily.v2.stats";
+const LS_THEME = "sudokuDaily.v2.theme";
+const THEMES = [
+  { id: "midnight", name: "Midnight", mode: "dark" },
+  { id: "forest", name: "Forest", mode: "dark" },
+  { id: "ember", name: "Ember", mode: "dark" },
+  { id: "plum", name: "Plum", mode: "dark" },
+  { id: "contrast-dark", name: "High Contrast Dark", mode: "dark" },
+  { id: "paper", name: "Paper", mode: "light" },
+  { id: "sky", name: "Sky", mode: "light" },
+  { id: "sage", name: "Sage", mode: "light" },
+  { id: "rose", name: "Rose", mode: "light" },
+  { id: "contrast-light", name: "High Contrast Light", mode: "light" }
+];
+const MAX_HISTORY = 300;
+const MAX_SAVED_HISTORY = 50;
+let state, stats, sel = -1, checking = false, cellEls = [], digitEls = [];
+let loadedDate = dateStr();
+
+function dateStr() {
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+
+function loadStats() {
+  try {
+    const s = JSON.parse(localStorage.getItem(LS_STATS));
+    stats = s && Number.isFinite(s.started) && Number.isFinite(s.completed)
+      ? { started: s.started, completed: s.completed } : { started: 0, completed: 0 };
+  } catch (e) { stats = { started: 0, completed: 0 }; }
+}
+
+function saveStats() {
+  try { localStorage.setItem(LS_STATS, JSON.stringify(stats)); } catch (e) {}
+  document.getElementById("started").textContent = stats.started;
+  document.getElementById("completed").textContent = stats.completed;
+}
+
+function saveState() {
+  if (!state) return;
+  const { solution, puzzle, grid, notes, history, done, started } = state;
+  const payload = { solution, puzzle, grid, notes, history: history.slice(-MAX_SAVED_HISTORY), done, started };
+  const warn = document.getElementById("storage-warning");
+  try {
+    localStorage.setItem(LS_STATE, JSON.stringify(payload));
+    warn.hidden = true;
+  } catch (e) {
+    warn.hidden = false;
+  }
+}
+
+function isSolution(grid) {
+  if (!grid.every(v => Number.isInteger(v) && v >= 1 && v <= 9)) return false;
+  for (let i = 0; i < 81; i++) {
+    for (const p of PEERS[i]) if (grid[p] === grid[i]) return false;
+  }
+  return true;
+}
+
+function isGridSet(solution, puzzle, grid) {
+  return solution.every(v => Number.isInteger(v) && v >= 1 && v <= 9) &&
+    puzzle.every((v, i) => Number.isInteger(v) && v >= 0 && v <= 9 && (!v || v === solution[i])) &&
+    grid.every((v, i) => Number.isInteger(v) && v >= 0 && v <= 9 && (!v || !puzzle[i] || v === puzzle[i]));
+}
+
+function isNotes(notes) {
+  return notes.every(v => Number.isInteger(v) && v >= 0 && v <= 0x1FF);
+}
+
+function isHistoryEntry(h, solution, puzzle) {
+  if (!h || !Array.isArray(h.g) || h.g.length !== 81 ||
+      !Array.isArray(h.n) || h.n.length !== 81) return false;
+  if (!isGridSet(solution, puzzle, h.g) || !isNotes(h.n)) return false;
+  if (h.cl == null) return true;
+  const cl = h.cl;
+  return !!cl && Number.isInteger(cl.cell) && cl.cell >= 0 && cl.cell < 81 &&
+    Number.isInteger(cl.d) && cl.d >= 1 && cl.d <= 9 &&
+    Array.isArray(cl.peers) && cl.peers.every(p => Number.isInteger(p) && PEERS[cl.cell].includes(p));
+}
+
+function isSavedGame(s) {
+  if (!s || !Array.isArray(s.solution) || s.solution.length !== 81 ||
+      !Array.isArray(s.puzzle) || s.puzzle.length !== 81 ||
+      !Array.isArray(s.grid) || s.grid.length !== 81 ||
+      !Array.isArray(s.notes) || s.notes.length !== 81) return false;
+  if (!isSolution(s.solution) || !isGridSet(s.solution, s.puzzle, s.grid) || !isNotes(s.notes)) return false;
+  return s.history == null || (Array.isArray(s.history) && s.history.every(h => isHistoryEntry(h, s.solution, s.puzzle)));
+}
+
+function peers(i) { return PEERS[i]; }
+
+function buildThemePicker() {
+  const select = document.getElementById("theme-select");
+  for (const mode of ["dark", "light"]) {
+    const group = document.createElement("optgroup");
+    group.label = mode === "dark" ? "Dark" : "Light";
+    for (const theme of THEMES) {
+      if (theme.mode !== mode) continue;
+      const option = document.createElement("option");
+      option.value = theme.id;
+      option.textContent = theme.name;
+      group.appendChild(option);
+    }
+    select.appendChild(group);
+  }
+  select.addEventListener("change", () => applyTheme(select.value));
+}
+
+function loadTheme() {
+  let id = null;
+  try { id = localStorage.getItem(LS_THEME); } catch (e) {}
+  if (!THEMES.some(t => t.id === id)) id = THEMES[0].id;
+  applyTheme(id);
+}
+
+function applyTheme(id) {
+  document.documentElement.dataset.theme = id;
+  document.getElementById("theme-select").value = id;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta && window.getComputedStyle) {
+    const bg = window.getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
+    if (bg) meta.setAttribute("content", bg);
+  }
+  try { localStorage.setItem(LS_THEME, id); } catch (e) {}
+}
+
+function checkDate() {
+  if (dateStr() !== loadedDate) window.location.reload();
+}
+
+function registerServiceWorker() {
+  if (!("serviceWorker" in navigator) || window.location.protocol === "file:") return;
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  });
+}
+
+function init() {
+  buildThemePicker();
+  loadTheme();
+  document.getElementById("date").textContent = new Date().toLocaleDateString(undefined, { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+  loadStats();
+  saveStats();
+
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(LS_STATE)); } catch (e) {}
+  if (!isSavedGame(saved)) {
+    const { solution, puzzle } = generateDaily(dateStr());
+    saved = {
+      solution, puzzle,
+      grid: puzzle.slice(),
+      notes: new Array(81).fill(0),
+      history: [],
+      done: false,
+      started: false
+    };
+  }
+  if (!Array.isArray(saved.history)) saved.history = [];
+  if (typeof saved.done !== "boolean") saved.done = false;
+  if (typeof saved.started !== "boolean") saved.started = saved.history.length > 0 || saved.done;
+  state = saved;
+  state.givens = state.puzzle.map(v => v > 0);
+  if (state.done) document.getElementById("banner").classList.add("show");
+
+  buildBoard();
+  buildDigits();
+  wireControls();
+  window.addEventListener("keydown", onKeyDown);
+  window.addEventListener("pagehide", saveState);
+  window.addEventListener("focus", checkDate);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") saveState();
+    else checkDate();
+  });
+  setInterval(checkDate, 60000);
+  saveState();
+  render();
+}
+
+function buildBoard() {
+  const board = document.getElementById("board");
+  for (let i = 0; i < 81; i++) {
+    const el = document.createElement("div");
+    el.className = "cell";
+    el.setAttribute("role", "gridcell");
+    el.tabIndex = -1;
+    const r = (i / 9) | 0, c = i % 9;
+    if (c === 2 || c === 5) el.classList.add("br");
+    if (r === 2 || r === 5) el.classList.add("bb");
+    el.innerHTML = '<div class="val"></div><div class="notes">' + '<span></span>'.repeat(9) + "</div>";
+    el.addEventListener("click", () => { sel = i; render(); });
+    el.addEventListener("focus", () => { sel = i; render(); });
+    board.appendChild(el);
+    cellEls.push(el);
+  }
+}
+
+function buildDigits() {
+  const wrap = document.getElementById("digits");
+  const notesWrap = document.getElementById("notes-digits");
+  for (let d = 1; d <= 9; d++) {
+    const b = document.createElement("button");
+    b.textContent = d;
+    b.addEventListener("click", () => inputDigit(d));
+    wrap.appendChild(b);
+    digitEls.push(b);
+    const nb = document.createElement("button");
+    nb.textContent = d;
+    nb.addEventListener("click", () => inputNote(d));
+    notesWrap.appendChild(nb);
+  }
+}
+
+function wireControls() {
+  document.getElementById("btn-undo").addEventListener("click", undo);
+  document.getElementById("btn-check").addEventListener("click", () => { checking = !checking; render(); });
+  document.getElementById("btn-erase").addEventListener("click", eraseSelected);
+}
+
+function pushHistory(cleared) {
+  if (!state.started && !state.done) {
+    state.started = true;
+    stats.started++;
+    saveStats();
+  }
+  const snap = { g: state.grid.slice(), n: state.notes.slice() };
+  if (cleared) snap.cl = cleared;
+  state.history.push(snap);
+  if (state.history.length > MAX_HISTORY) state.history.shift();
+}
+
+function undo() {
+  if (state.done || state.history.length === 0) return;
+  const snap = state.history.pop();
+  state.grid = snap.g;
+  state.notes = snap.n;
+  render(); saveState();
+}
+
+function restoreClearedNotes(i, d) {
+  const bit = 1 << (d - 1);
+  for (let k = state.history.length - 2; k >= 0; k--) {
+    const cl = state.history[k].cl;
+    if (cl && cl.cell === i && cl.d === d) {
+      for (const p of cl.peers) {
+        if (!state.givens[p] && !state.grid[p]) state.notes[p] |= bit;
+      }
+      return;
+    }
+  }
+}
+
+function eraseSelected() {
+  if (sel < 0 || state.givens[sel] || state.done) return;
+  const i = sel;
+  if (!state.grid[i] && !state.notes[i]) return;
+  pushHistory();
+  if (state.grid[i]) restoreClearedNotes(i, state.grid[i]);
+  state.grid[i] = 0;
+  state.notes[i] = 0;
+  render(); saveState();
+}
+
+function inputDigit(d) {
+  if (sel < 0 || state.done) return;
+  const i = sel;
+  if (state.givens[i]) return;
+  const bit = 1 << (d - 1);
+  const cleared = [];
+  for (const p of peers(i)) if (state.notes[p] & bit) cleared.push(p);
+  pushHistory({ cell: i, d, peers: cleared });
+  state.grid[i] = d;
+  state.notes[i] = 0;
+  for (const p of cleared) state.notes[p] &= ~bit;
+  checkDone();
+  render(); saveState();
+}
+
+function inputNote(d) {
+  if (sel < 0 || state.done) return;
+  const i = sel;
+  if (state.givens[i] || state.grid[i]) return;
+  pushHistory();
+  state.notes[i] ^= 1 << (d - 1);
+  render(); saveState();
+}
+
+function checkDone() {
+  for (let i = 0; i < 81; i++) if (state.grid[i] !== state.solution[i]) return;
+  state.done = true;
+  stats.completed++;
+  saveStats();
+  document.getElementById("banner").classList.add("show");
+}
+
+function render() {
+  const selVal = sel >= 0 ? state.grid[sel] : 0;
+  const selR = sel >= 0 ? (sel / 9) | 0 : -1;
+  const selC = sel >= 0 ? sel % 9 : -1;
+  const selB = sel >= 0 ? ((selR - selR % 3) + BOX[selC]) : -1;
+  for (let i = 0; i < 81; i++) {
+    const el = cellEls[i];
+    const v = state.grid[i];
+    const n = state.notes[i];
+    const r = (i / 9) | 0, c = i % 9, b = (r - r % 3) + BOX[c];
+    el.classList.toggle("given", state.givens[i]);
+    el.classList.toggle("entry", !state.givens[i] && v > 0);
+    el.classList.toggle("sel", i === sel);
+    el.classList.toggle("peer", sel >= 0 && i !== sel && (r === selR || c === selC || b === selB));
+    el.classList.toggle("peerline", sel >= 0 && i !== sel && (r === selR || c === selC));
+    el.classList.toggle("same", selVal > 0 && v === selVal && i !== sel);
+    let conflict = false;
+    if (v > 0 && !state.givens[i]) {
+      for (const p of peers(i)) {
+        if (state.grid[p] === v) { conflict = true; break; }
+      }
+    }
+    el.classList.toggle("conflict", conflict);
+    el.classList.toggle("wrong", checking && v > 0 && !state.givens[i] && v !== state.solution[i]);
+    el.tabIndex = (sel < 0 ? i === 0 : i === sel) ? 0 : -1;
+    let label = "Row " + (r + 1) + ", column " + (c + 1) + ", ";
+    if (v) label += (state.givens[i] ? "given " : "entered ") + v;
+    else label += "empty";
+    const marks = [];
+    if (n) for (let d = 1; d <= 9; d++) if (n & (1 << (d - 1))) marks.push(d);
+    if (marks.length) label += ", notes " + marks.join(", ");
+    el.setAttribute("aria-label", label);
+    el.querySelector(".val").textContent = v || "";
+    const spans = el.querySelectorAll(".notes span");
+    let peerVals = 0;
+    if (n) {
+      for (const p of peers(i)) {
+        const pv = state.grid[p];
+        if (pv) peerVals |= 1 << (pv - 1);
+      }
+    }
+    for (let d = 1; d <= 9; d++) {
+      const on = !!(n & (1 << (d - 1)));
+      spans[d - 1].textContent = on ? d : "";
+      spans[d - 1].classList.toggle("conflict", on && !!(peerVals & (1 << (d - 1))));
+    }
+  }
+  const counts = new Array(10).fill(0);
+  for (let i = 0; i < 81; i++) counts[state.grid[i]]++;
+  for (let d = 1; d <= 9; d++) digitEls[d - 1].classList.toggle("exhausted", counts[d] >= 9);
+  document.getElementById("btn-check").classList.toggle("on", checking);
+}
+
+function keyDigit(e) {
+  if (e.key >= "1" && e.key <= "9") return +e.key;
+  if (e.shiftKey) {
+    const m = /^(?:Digit|Numpad)([1-9])$/.exec(e.code);
+    if (m) return +m[1];
+  }
+  return 0;
+}
+
+function onKeyDown(e) {
+  const digit = keyDigit(e);
+  if (digit) {
+    if (e.shiftKey) inputNote(digit);
+    else inputDigit(digit);
+    return;
+  }
+  const moves = { ArrowUp: -9, ArrowDown: 9, ArrowLeft: -1, ArrowRight: 1 };
+  if (e.key in moves) {
+    e.preventDefault();
+    if (sel < 0) { sel = 0; }
+    else {
+      const r = (sel / 9) | 0, c = sel % 9;
+      if (e.key === "ArrowLeft") sel = r * 9 + Math.max(0, c - 1);
+      else if (e.key === "ArrowRight") sel = r * 9 + Math.min(8, c + 1);
+      else if (e.key === "ArrowUp") sel = Math.max(0, r - 1) * 9 + c;
+      else sel = Math.min(8, r + 1) * 9 + c;
+    }
+    if (document.activeElement !== cellEls[sel] && cellEls[sel].focus) cellEls[sel].focus();
+    render();
+    return;
+  }
+  if (e.key === "Backspace" || e.key === "Delete") {
+    e.preventDefault();
+    eraseSelected();
+    return;
+  }
+  if (e.key === "u" || e.key === "U" || (e.key === "z" && (e.ctrlKey || e.metaKey))) {
+    e.preventDefault();
+    undo();
+  }
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { PEERS, UNITS, xmur3, mulberry32, fillSolution, countSolutions, logicSolve, advancedSolve, generateDaily, shuffled };
+} else {
+  registerServiceWorker();
+  init();
+}
+</script>
+</body>
+</html>

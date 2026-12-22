@@ -1,12 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?><feed xmlns="http://www.w3.org/2005/Atom">
   <title>Jonas&#39; Mumblings</title>
   <id>http://gmelchett.github.io</id>
-  <updated>2026-10-18T12:31:27+02:00</updated>
+  <updated>2026-12-22T11:41:04+01:00</updated>
   <subtitle>Jonas&#39; Mumblings</subtitle>
   <link href="http://gmelchett.github.io"></link>
   <author>
     <name>Jonas&#39; Mumblings</name>
   </author>
+  <entry>
+    <title></title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <id>http://gmelchett.github.io/2026-12-22/sudoku.html</id>
+    <content type="html">&lt;p&gt;I&amp;rsquo;ve recently started to play Sudoku to unwind during evenings. Quite early on I started to think of what I would&#xA;like to change in the existing ones. And with help LLMs, it is no big deal to make your own version.&#xA;This version creates one and only one per day, and it lasts until midnight. The Sudokus are  always logically solvable&#xA;and there are only one solution. That claims the LLM after testing the daily ones for 1000 days.&#xA;I guess the Sudokus are a complex medium level. So for me, it is currently gives me a nice 50% failure rate. Always&#xA;loosing, and it is too hard, always solving too easy.&lt;/p&gt;&#xA;&lt;p&gt;And yes, the Sudoku is a PWA, so can be installed and mostly behave as a normal app on Android (at least)&lt;/p&gt;&#xA;&lt;p&gt;Link: &lt;a href=&#34;https://gmelchett.github.io/2026-12-22/sudoku/sudoku.html&#34;&gt;Daily Sudoku&lt;/a&gt;&lt;/p&gt;&#xA;</content>
+    <link href="http://gmelchett.github.io/2026-12-22/sudoku.html" rel="alternate"></link>
+    <summary type="html">I&amp;rsquo;ve recently started to play Sudoku to unwind during evenings. Quite early on I started to think of what I would&#xA;like to change in the existing ones. And with help LLMs, it is no big deal to ma...</summary>
+  </entry>
   <entry>
     <title>DDR4 2400 MT/s vs 2666 MT/s - any difference?</title>
     <updated>2026-10-18T00:00:00Z</updated>
