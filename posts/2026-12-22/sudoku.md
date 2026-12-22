@@ -1,5 +1,5 @@
 ---
-Daily Sudoku
+title: Daily Sudoku
 ---
 
 I've recently started to play Sudoku to unwind during evenings. Quite early on I started to think of what I would
