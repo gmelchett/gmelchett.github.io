@@ -359,7 +359,6 @@
   .cell.same.peerline { background: var(--same-peerline); }
   .cell.sel { background: var(--sel) !important; box-shadow: inset 0 0 0 2px var(--sel-ring); }
   .cell:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-  .cell.conflict { color: var(--error) !important; }
   .cell.wrong { color: var(--error) !important; }
   .cell.given { color: var(--given); font-weight: 700; }
   .cell.entry { color: var(--user); }
@@ -1144,13 +1143,6 @@ function render() {
     el.classList.toggle("peer", sel >= 0 && i !== sel && (r === selR || c === selC || b === selB));
     el.classList.toggle("peerline", sel >= 0 && i !== sel && (r === selR || c === selC));
     el.classList.toggle("same", selVal > 0 && v === selVal && i !== sel);
-    let conflict = false;
-    if (v > 0 && !state.givens[i]) {
-      for (const p of peers(i)) {
-        if (state.grid[p] === v) { conflict = true; break; }
-      }
-    }
-    el.classList.toggle("conflict", conflict);
     el.classList.toggle("wrong", checking && v > 0 && !state.givens[i] && v !== state.solution[i]);
     el.tabIndex = (sel < 0 ? i === 0 : i === sel) ? 0 : -1;
     let label = "Row " + (r + 1) + ", column " + (c + 1) + ", ";
